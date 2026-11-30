@@ -39,16 +39,41 @@ Key Components :
 (c) Arguments: Actual values passed into the function when you call it.
 (d) Docstring (Optional): Triple-quoted string on the first line of the body used for documentation (accessible via help(function_name)).
 (d) return (optional) : Exits the function and sends a value back to the caller. If omitted, the function implicitly returns None.
+
+Returning Multiple Values : 
+----------------------------
+Python functions can return multiple values separated by commas, which python packs into a tuple (because it is immutable ,i.e not changeable after creation)
+"""
+
+def multiple_returns(first_number=0, second_number=0):
+    return f'{min(first_number, second_number), max(first_number, second_number)}'
+returns = multiple_returns(second_number=78, first_number=56)
+print(f'Multiple Returns Functions Value : {returns}')
+
+
+"""
+Scope of Variable : 
+---------------------
+The Variable Scope determines how long the variable will be active in memory during the execution of the program. 
+It is of 2 Types : 1. Local Scope Variable , 2. Global Scope variable
+1. Local Scope Variable : Any Variable created inside function executes only while that function executes
+2. Global Scope Variable : Variables that are created outside of the user-defined function (main function/propgram) are accessible across the file
+
+Note : To modify the global variable inside the function, declare it with a 'gloabal' keyword
+
+SYNTAX : 
+def <function_name>:
+    global <variable_name> # explicity declares a global variable that are created inside a function
 """
 
 print("-------------- Addition Program ------------------")
-number_1 = float(input("Enter the 1st number : "))
+number_1 = float(input("Enter the 1st number : ")) # Global Scope Variable
 number_2 = float(input("Enter the 2nd number : "))
 
 # Function with argument/parameter and with return type
 # Keyword Arguments : Matched Explicitly by parameter name, allowing arguments to be passed in any order 
 def addition(first_number, second_number):
-    addition_result = first_number + second_number
+    addition_result = first_number + second_number # Local Scope variable
     return f'{first_number} + {second_number} = {addition_result}'
 
 print(addition(second_number=number_2, first_number=number_1))
@@ -101,7 +126,8 @@ Years of Experience : {years_of_experience}
 print(f"Staff Details : {staff("Ashwin Kannan", 25, "DevOps Engineer", 3)}")
 
 
-# Default Arguments : 
+# Default Arguments : Parameter assigns a fallback value if the caller omits them. 
+# Default parameters must always comes after non-default parameters
 def artithmetic_calculation(num1=0, num2=0):
     addition = num1 + num2
     subtraction = num1 - num2
@@ -117,9 +143,9 @@ Subtraction : {subtraction}
 Multiplication : {multiplication}
 Division : {division}
             """
-first_number = int(input("Enter 1st number : "))
+first_number = int(input("Enter 1st number : ")) 
 second_number = int(input("Enter 2nd number : "))
-print(artithmetic_calculation(num2=second_number, num1=first_number))
+print(artithmetic_calculation(num2=second_number, num1=first_number)) # Overwrites the default value sets in the function parameter
 
 # Arbitary positional arguments (*args)
 # Collects any no of extra positional arguments into a tuple
@@ -130,5 +156,16 @@ student_details("Ashwin Kannan", 25, "CSE", "BE", "Panimalar Engineering College
 # Arbitary Keyword Arguments (**kwargs)
 # Collects any number of extra keyword arguments into a dictionary
 def profile_build(**information):
-    print(information)
+    print(f'Information : {information}')
+    print(f'Type : {type(information)}')
 profile_build(name="Ashwin Kannan", state="TamilNadu", city="Chennai", motherTongue="Tamil", age=25)
+
+"""
+Anynomous Lambda Function : 
+----------------------------
+A lambda function is a single expression, unnamed user-defined function created with the 'lambda' keyword.
+It is commonly used as short callback inside function
+"""
+cube = lambda x: x **2
+print(f'Cube of 56 is : {cube(56)}')
+
