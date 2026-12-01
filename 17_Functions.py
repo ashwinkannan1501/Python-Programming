@@ -45,6 +45,16 @@ Returning Multiple Values :
 Python functions can return multiple values separated by commas, which python packs into a tuple (because it is immutable ,i.e not changeable after creation)
 """
 
+# Examples for built-in functions : 
+number_list = [23, 67, 89, 45, 34]
+print("Count:", len(number_list))          
+print("Highest:", max(number_list))        
+print("Lowest:", min(number_list))         
+print("Total:", sum(number_list))          
+print("Sorted:", sorted(number_list))      
+print("Average:", round(sum(number_list) / len(number_list), 1))  
+print("Type:", type(number_list))          # Type: <class 'list'>
+
 def multiple_returns(first_number=0, second_number=0):
     return f'{min(first_number, second_number), max(first_number, second_number)}'
 returns = multiple_returns(second_number=78, first_number=56)
@@ -169,3 +179,47 @@ It is commonly used as short callback inside function
 cube = lambda x: x **2
 print(f'Cube of 56 is : {cube(56)}')
 
+"""
+3) Importing Functions (Modules & Libraries) : 
+-----------------------------------------------
+Python ships with massive standard library (such as math, random, datetime, os) and supports third-party packages (such as numpy, pandas, matplotlib, requests , opencv, etc,.) as well your own .py files
+To use functions defined outside your current python file , use must import them 
+"""
+
+# Method 1 : Import the Entire module
+# Accessing functions using dot notation(.) (SYNTAX: module.function())
+# This keeps namespace clean and avoids name collisions
+import math
+print(f'Ceil of 56.89 : {math.ceil(56.89)}') # 56
+print(f'Square Root of 56.45 : {math.sqrt(56.45)}')
+
+# Method 2 : Import Specific functions directly
+# Brings only the selected functions into your current file , so you can call them directly without a dot notation (using a module name (prefix))
+from math import floor
+print(f'Floor of 34.789 : {floor(34.789)}') # Simple , but sometimes confusion occurs whether this is imported or Built-in Function
+
+# Method 3 : Import with an alias (as)
+# Renames a module or function locally to shorten long names or resolve naming conflict
+
+import datetime as dt # shortening the module name
+print(f'Current Date : {dt.date.today()}') # Current Date as output
+
+from math import lcm as longest_common_multiple # Enlargening the name to avoid naming conflict
+print(f'LCM of (56, 78, 57, 34) : {longest_common_multiple(56, 78, 57, 34)}')
+
+# Method 4 : Wildcard Import (Not Recommended)
+# Imports every public functions and variable from a module directly into your namespace / file
+# SYNTAX : from module import *
+from random import * # * means all (everything)
+print(f"Choice of Random : {choice(number_list)}")
+
+"""
+Importing your own user defined function :
+-------------------------------------------
+Any .py file can be imported as a module into another python file using the import statement.
+If you save the function in 1 file, you can import and resuse it in another file in the same directory or in a different directory (by adding the path to sys.path list)
+"""
+import importlib
+custom_import = importlib.import_module("17_Custom_import")
+farenheit = custom_import.temperature_converter(56)
+print(f'Farenheit of 56 degree celcius is : {farenheit}')
