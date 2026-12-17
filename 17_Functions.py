@@ -223,3 +223,23 @@ import importlib
 custom_import = importlib.import_module("17_Custom_import")
 farenheit = custom_import.temperature_converter(56)
 print(f'Farenheit of 56 degree celcius is : {farenheit}')
+
+
+# Recursive Function
+# A function that calls itself again and again to complete a tasks until the condition was true is called recursive function
+# Best Example is Factorial of a number
+def factorial(number:float) -> float:
+    if number == 1.0:
+        return 1.0
+    else:
+        try:
+            number = number * factorial(number - 1.0)
+        except RecursionError:
+            print(f'Type of Error : {RecursionError.__name__}')
+            print(f'Maximum Recursion Depth Exceeds')
+        else:
+            return number
+
+
+factorial_number = float(input("Enter the number for a factorial : "))
+print(f'Factorial of {factorial_number} is : {factorial(factorial_number)}')
